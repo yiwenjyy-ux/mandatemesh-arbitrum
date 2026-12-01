@@ -8,10 +8,10 @@
 > "What is a stand-in, honestly").
 >
 > Status of claims: the full loop is **verified on a local chain**
-> (`evidence/LOCAL.md`). The **Arbitrum Sepolia deployment is pending**
-> faucet funding of the deployer test wallet (see `evidence/FAUCET.md`);
-> the "Live on Arbitrum Sepolia" section must be filled with the real
-> addresses/tx links before submitting — do not submit with placeholders.
+> (`evidence/LOCAL.md`) and **live on Arbitrum Sepolia** — deployed and
+> run end-to-end on 2026-12-01 with exact balance reconciliation
+> (`evidence/TESTNET.md`). The "Live on Arbitrum Sepolia" section below
+> carries the real contract addresses and transaction links.
 
 ---
 
@@ -32,9 +32,10 @@ Bounded, auditable agent-to-agent payments on Arbitrum: sign one mandate, settle
 - **GitHub Repo**: ⏳ this repo, once pushed to GitHub (Yi to create/push).
 - **Website**: leave blank, or the GitHub repo (the dashboard runs locally:
   `npm run dashboard`, see README).
-- **Video**: ⏳ a fresh demo video should be recorded against Arbitrum
-  Sepolia after deployment (the existing HSK video shows chain 133 /
-  HashKey branding — do not reuse as-is).
+- **Video**: ⏳ a fresh demo video should be recorded against the live
+  Arbitrum Sepolia deployment (now live — see "Live on Arbitrum
+  Sepolia" below; the existing HSK video shows chain 133 / HashKey
+  branding — do not reuse as-is).
 
 ## Tags / Tracks
 
@@ -122,17 +123,54 @@ signal delivered → risk-capped swap of 20 tUSDC → 9.871580 tARB → balances
 reconcile exactly (buyer 500 − 0.01 − 20 = 479.99 tUSDC). Full transcript
 and tx hashes: `evidence/LOCAL.md` in the repo.
 
+### Verified loop (Arbitrum Sepolia testnet, 2026-12-01)
+
+The same loop was executed live on Arbitrum Sepolia — twice. Run 1:
+mandate registered → HTTP 402 → EIP-3009 settlement → receipt #0 →
+**FLAT** signal → risk module correctly skipped the trade (buyer
+500 − 0.01 = 499.99 tUSDC, exact). Run 2: settlement → receipt #1 →
+**SHORT** signal (drift −120 bps, confidence 95) → risk-capped swap of
+10 tARB → 19.74316 tUSDC, exactly the AMM quote. Final reconciliation is
+exact to the last atomic unit across buyer, seller, facilitator,
+deployer and the AMM reserves (buyer 519.72316 tUSDC / 90 tARB; seller
+10.02 tUSDC; `receiptCount()` = 2). Full tx hashes, per-step gas and
+the funding path (Google Cloud faucet → official Inbox bridge):
+`evidence/TESTNET.md` in the repo.
+
 ### Live on Arbitrum Sepolia
 
-⏳ **To be filled after deployment** (blocked only on faucet funding of
-the deployer test wallet — see `evidence/FAUCET.md`):
+Deployed 2026-12-01 on Arbitrum Sepolia (chain ID 421614). Explorer:
+https://sepolia.arbiscan.io
 
 | Contract | Address |
 |---|---|
-| TestUSD | `TBD` |
-| TestARB | `TBD` |
-| ReceiptRegistry | `TBD` |
-| MiniAMM | `TBD` |
+| TestUSD | `0x8ea914b1d1cda66a7dd8c18451c636c1c8427fe0` |
+| TestARB | `0xba387703c168c1b0db6d2c8ac3cf52ee19549f8f` |
+| ReceiptRegistry | `0x598847e340fcd70a0380967187a16e3342405729` |
+| MiniAMM | `0x2a740e6b42ad91cab2af76adf701e24090de3a00` |
+
+Key transactions (all on Arbitrum Sepolia):
+
+- Deployments: TestUSD
+  [0xe7e9fd0d…](https://sepolia.arbiscan.io/tx/0xe7e9fd0de39dc6eed71ddbef8edcb2624ff737dd3150a75ac6b6940d75cee686),
+  TestARB
+  [0x096bb025…](https://sepolia.arbiscan.io/tx/0x096bb025ca7bcb5ef8ead855befd17cd33f3e08717a5827d7a69023e8dbf619b),
+  ReceiptRegistry
+  [0x165a1a32…](https://sepolia.arbiscan.io/tx/0x165a1a32538b0a5cde7eeac1ad578e353516718935535a818dd41e24ecd31f24),
+  MiniAMM
+  [0xb3216f4c…](https://sepolia.arbiscan.io/tx/0xb3216f4c291b811cf8a55ea4ecf75ae1a7d2cf049f86ae3195aba8c1faf8d22f)
+- Liquidity seeded (1000 tARB / 2000 tUSDC):
+  [0x67e6359e…](https://sepolia.arbiscan.io/tx/0x67e6359e124937481cd8548fe72a757936ef6216ed87d79f8ae76e7f2457058b)
+- Run 1 settlement:
+  [0x95b67c85…](https://sepolia.arbiscan.io/tx/0x95b67c85cf2834a99704e5eed3a0c13d0ba2f3621ad84ac8d1801e6bad92981a);
+  receipt #0:
+  [0x969cba2b…](https://sepolia.arbiscan.io/tx/0x969cba2b881663083c6e137f656afd5ad66cae56023daf51f8fae518791e5241)
+- Run 2 settlement:
+  [0x6fe4afc7…](https://sepolia.arbiscan.io/tx/0x6fe4afc7eb886fe50377ce2ed8072134e865d86542c1107f63d7f383f6c5ea43);
+  receipt #1:
+  [0x35054927…](https://sepolia.arbiscan.io/tx/0x35054927b42aad192859db58cd9bb2a84d7585ada7f56fdab7cfc41a317d845c);
+  risk-capped swap (10 tARB → 19.74316 tUSDC):
+  [0x2b37e03c…](https://sepolia.arbiscan.io/tx/0x2b37e03c9287e473d7253f91875f1617ef1b456f9f277478858438f3a3d34ef6)
 
 ### What is a stand-in, honestly
 
@@ -169,9 +207,10 @@ the minimum plumbing it should run on.
 
 ## Before submitting — needs Yi personally
 
-1. **Faucet**: claim Arbitrum Sepolia ETH to the deployer test wallet
-   (Chainlink faucet first choice — see `evidence/FAUCET.md`). Wallet
-   connect / captcha / signing are Yi-side actions.
+1. ~~**Faucet**~~ — **done (2026-12-01)**: 0.05 Sepolia ETH claimed via
+   the Google Cloud Web3 faucet, 0.045 ETH bridged to Arbitrum Sepolia
+   via the official Inbox; deployment and both loop runs completed —
+   see `evidence/TESTNET.md`.
 2. **GitHub**: create the public repo and push (or authorize the push).
 3. **Video**: record/upload a fresh Arbitrum Sepolia demo video
    (YouTube), link goes into the form.

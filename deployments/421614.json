@@ -1,0 +1,19 @@
+{
+  "network": "arbitrum-sepolia",
+  "chainId": 421614,
+  "rpc": "https://sepolia-rollup.arbitrum.io/rpc",
+  "explorer": "https://sepolia.arbiscan.io",
+  "contracts": {
+    "TestUSD": "0x8ea914b1d1cda66a7dd8c18451c636c1c8427fe0",
+    "TestARB": "0xba387703c168c1b0db6d2c8ac3cf52ee19549f8f",
+    "ReceiptRegistry": "0x598847e340fcd70a0380967187a16e3342405729",
+    "MiniAMM": "0x2a740e6b42ad91cab2af76adf701e24090de3a00"
+  },
+  "agents": {
+    "deployer": "0x9e429B0500ce6Df97671a7F6D5eF8101B00b7c29",
+    "buyer": "0x31cA8F2cC01d3e8e4611581896f8782dCaeb5b72",
+    "seller": "0x5f4f5Ef59bF4719Ba0e6f85ef6423a507EE8abf0",
+    "facilitator": "0x6dde08bB3CaAd77a281f752D12EDedE6B43c5319"
+  },
+  "seededAt": "2026-12-01T04:56:49.858Z"
+}
