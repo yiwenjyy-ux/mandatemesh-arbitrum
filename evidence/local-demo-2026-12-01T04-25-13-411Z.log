@@ -1,0 +1,37 @@
+$ node scripts/compile.js
+compiled MiniAMM.sol:IERC20Mini -> build/IERC20Mini.json (0 bytes)
+compiled MiniAMM.sol:MiniAMM -> build/MiniAMM.json (2588 bytes)
+compiled ReceiptRegistry.sol:ReceiptRegistry -> build/ReceiptRegistry.json (1484 bytes)
+compiled TestARB.sol:TestARB -> build/TestARB.json (1711 bytes)
+compiled TestUSD.sol:TestUSD -> build/TestUSD.json (3401 bytes)
+
+---
+$ node scripts/deploy.js
+deploying on chain 13337 from 0x9e429B0500ce6Df97671a7F6D5eF8101B00b7c29
+TestUSD: 0x8ea914b1d1cda66a7dd8c18451c636c1c8427fe0 (tx 0xd97f5a0a0b7749ed7e1490efdfa9df331a9430afcd0e7eda25e5c303afef61db)
+[deploy] contract {"name":"TestUSD","address":"0x8ea914b1d1cda66a7dd8c18451c636c1c8427fe0","tx":"0xd97f5a0a0b7749ed7e1490efdfa9df331a9430afcd0e7eda25e5c303afef61db","chainId":13337}
+TestARB: 0xba387703c168c1b0db6d2c8ac3cf52ee19549f8f (tx 0xdf0b53fd478a584ed146acfa6138f3ff86ae70dcf731ba216f6c47c68eb22efc)
+[deploy] contract {"name":"TestARB","address":"0xba387703c168c1b0db6d2c8ac3cf52ee19549f8f","tx":"0xdf0b53fd478a584ed146acfa6138f3ff86ae70dcf731ba216f6c47c68eb22efc","chainId":13337}
+ReceiptRegistry: 0x598847e340fcd70a0380967187a16e3342405729 (tx 0x18bc826de1eb377fdd78f093bac426f24d0d5f5fdd1baf279f5fa0684cccedc2)
+[deploy] contract {"name":"ReceiptRegistry","address":"0x598847e340fcd70a0380967187a16e3342405729","tx":"0x18bc826de1eb377fdd78f093bac426f24d0d5f5fdd1baf279f5fa0684cccedc2","chainId":13337}
+MiniAMM: 0x2a740e6b42ad91cab2af76adf701e24090de3a00 (tx 0xa21f65a581bc28540fc251d5dc3aa8e94f0126bed77f99e80bbc961c34a52d47)
+[deploy] contract {"name":"MiniAMM","address":"0x2a740e6b42ad91cab2af76adf701e24090de3a00","tx":"0xa21f65a581bc28540fc251d5dc3aa8e94f0126bed77f99e80bbc961c34a52d47","chainId":13337}
+liquidity seeded: 1000 tARB / 2000 tUSDC
+funded buyer 0x31cA8F2cC01d3e8e4611581896f8782dCaeb5b72 with 500 tUSDC + 100 tARB; seller with 10 tUSDC
+AMM spot price (1e18-scaled): 2000000000000000000
+deployment written: /home/hatch/workspace/arbitrum-hackathon/deployments/13337.json
+
+---
+$ node agents/buyer/agent.js
+buyer 0x31cA8F2cC01d3e8e4611581896f8782dCaeb5b72 on chain 13337: 500 tUSDC, 100 tARB
+mandate registered: 0x349766cade8e8238b93a02f7d2d739580ba127e29deb720b087ce462c75addee (local id check: true)
+[buyer] mandate_issued {"mandateId":"0x349766cade8e8238b93a02f7d2d739580ba127e29deb720b087ce462c75addee","perTxCap":"50000","totalCap":"500000"}
+first request status: 402 (expect 402)
+payment requirements: {"scheme":"exact","network":"eip155:13337","asset":"0x8ea914b1d1cda66a7dd8c18451c636c1c8427fe0","amount":"10000","payTo":"0x5f4f5Ef59bF4719Ba0e6f85ef6423a507EE8abf0","maxTimeoutSeconds":120,"extra":{"name":"USD Coin","version":"2","mandateId":"0x349766cade8e8238b93a02f7d2d739580ba127e29deb720b087ce462c75addee","taskId":"signal-1796099112912"}}
+signal received: {"taskId":"signal-1796099112912","pair":"tARB/tUSDC","refPrice":"2.000000","driftBps":37,"direction":"LONG","confidence":67,"venue":"MiniAMM (Uniswap-style adapter target)","issuedAt":"2026-12-01T04:25:13.223Z"}
+receipt: {"index":"0","settleTx":"0x2e3243fbe63550c131a3dcc067417a216f916f812b71fbd16b9c0bf59e889d5e","receiptTx":"0x98ccc6b52c05cf94517c6258b96a3028b2e5968c45e5e82f2d022b630ea73b61"}
+[buyer] signal_received {"task":"signal-1796099112912","direction":"LONG","settleTx":"0x2e3243fbe63550c131a3dcc067417a216f916f812b71fbd16b9c0bf59e889d5e","receiptIndex":"0"}
+[buyer] trade_executed {"side":"BUY tARB","amountIn":"20000000","quotedOut":"9871580343970612988","tx":"0x57340b3ee59558bdb73f7ef3d8dbcbe72e5147770cd7b467b91deba854744d3f"}
+LONG: swapped 20 tUSDC -> ~9.871580343970612988 tARB (tx 0x57340b3ee59558bdb73f7ef3d8dbcbe72e5147770cd7b467b91deba854744d3f)
+buyer after: 479.99 tUSDC, 109.871580343970612988 tARB
+buyer agent run complete
